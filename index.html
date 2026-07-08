@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Optimization -->
+    <title>Dhurjhar Social Welfare Society (DSWS) | Serving Humanity, Empowering Communities</title>
+    <meta name="description" content="Dhurjhar Social Welfare Society (DSWS) is a premium non-profit organization in Patna, Bihar dedicated to social welfare, disaster response, elderly care, and women's health awareness.">
+    <meta name="keywords" content="NGO, Social Welfare, Bihar, Patna, Women Empowerment, Disaster Management, Elderly Care, Domestic Violence Awareness, DSWS">
+    <meta name="author" content="DSWS">
+    <meta property="og:title" content="Dhurjhar Social Welfare Society (DSWS)">
+    <meta property="og:description" content="Serving Humanity, Empowering Communities. Join our mission to build an inclusive society with dignity and hope.">
+    <meta property="og:type" content="website">
+    
+    <!-- CDNs: Bootstrap, FontAwesome, Leaflet, GLightbox -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Custom Cursor Nodes -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+
+    <!-- Animated Loading Screen -->
+    <div id="loading-screen" role="dialog" aria-label="Loading Website">
+        <div class="loader-content text-center">
+            <div class="loader-visual position-relative mb-4">
+                <img src="logo.jpg" alt="DSWS Logo Loading" class="loader-logo">
+                <div class="loader-hands-icon"><i class="fas fa-hand-holding-heart text-success"></i></div>
+            </div>
+            <h1 class="loader-text text-uppercase px-3 mb-2">Dhurjhar Social Welfare Society</h1>
+            <div class="loader-tagline mb-3" id="loader-tagline" style="opacity: 0;">Serving Humanity Since <span id="loader-year-counter" class="text-warning fw-bold">2011</span></div>
+            <div class="loader-bar mx-auto">
+                <div class="loader-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Background Shapes -->
+    <div class="bg-shapes" aria-hidden="true">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Premium Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm" aria-label="Main Navigation">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+                <img src="logo.jpg" alt="DSWS Logo" class="d-inline-block align-top">
+                <div class="d-flex flex-column lh-1">
+                    <span class="fs-5 text-uppercase">DSWS</span>
+                    <small style="font-size: 0.65rem; letter-spacing: 0.5px; color: var(--secondary-green);" class="d-none d-sm-inline">Serving Humanity</small>
+                </div>
+            </a>
+            
+            <div class="d-flex align-items-center order-lg-last gap-3">
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Dark Mode" title="Toggle Light/Dark Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="#donate" class="btn btn-premium btn-premium-primary px-3 py-2 fs-7 d-none d-sm-inline-flex" role="button">
+                    <i class="fas fa-heart text-danger animate-pulse"></i> Donate Now
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse justify-content-center" id="navbarText">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#programs">Programs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#volunteer">Volunteer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#blog">Updates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-sec">
+        <canvas id="hero-canvas"></canvas>
+        <div class="container hero-content">
+            <div class="row align-items-center min-vh-100 py-5">
+                <div class="col-lg-7">
+                    <span class="hero-subtitle mb-3 d-inline-block">Dhurjhar Social Welfare Society</span>
+                    <h2 class="hero-title display-4">Together We Create Hope, Dignity & Better Lives</h2>
+                    <p class="hero-desc">
+                        DSWS is committed to social welfare, rapid disaster response, elderly care support, domestic violence awareness, and women's health awareness.
+                    </p>
+                    <div class="hero-actions d-flex flex-wrap gap-3 mb-4">
+                        <a href="#donate" class="btn btn-premium btn-premium-primary">
+                            <i class="fas fa-hand-holding-heart"></i> Donate Now
+                        </a>
+                        <a href="#volunteer" class="btn btn-premium btn-premium-secondary">
+                            Become Volunteer <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-premium btn-premium-secondary border-0 bg-transparent text-success" style="box-shadow:none;">
+                            Contact Us
+                        </a>
+                    </div>
+                    
+                    <!-- Quick Statistics badge -->
+                    <div class="hero-stats-badge glass-card mt-3">
+                        <div class="hero-badge-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-0 fs-6 fw-bold">Active Community Support</h3>
+                            <p class="mb-0 text-muted small">Helping 50,000+ individuals across Bihar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Graphic / Hero visual side -->
+                <div class="col-lg-5 d-none d-lg-block">
+                    <div class="hero-image-card text-center position-relative">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=500&auto=format&fit=crop" alt="Volunteer and Kids" class="img-fluid rounded-4 mb-3" style="aspect-ratio: 4/3; object-fit: cover; width: 100%; height: 320px;">
+                        <div class="position-absolute top-0 start-0 bg-success text-white px-3 py-1 rounded-bottom-end small m-4 fw-bold">Empowering India</div>
+                        <h3 class="fs-5 fw-bold text-success mb-2">Serving Humanity Since 2011</h3>
+                        <p class="text-muted small mb-0">Registered NGO dedicated to community transformation in Patna</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Us Section -->
+    <section id="about">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=600&auto=format&fit=crop" alt="Social welfare India community" class="img-fluid rounded-4 shadow-lg" style="width:90%; height:450px; object-fit:cover;">
+                        <div class="glass-card p-3 position-absolute bottom-0 end-0 m-3 d-none d-sm-block" style="width:220px; border-left: 5px solid var(--golden-yellow);">
+                            <h4 class="fs-5 fw-bold mb-1">Regd No.</h4>
+                            <p class="text-success mb-0 fw-bold">Govt of Bihar Approved</p>
+                            <p class="text-muted small mb-0">Since 2011</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <span class="section-tag">About DSWS</span>
+                    <h2 class="section-title">About Dhurjhar Social Welfare Society</h2>
+                    <p class="section-desc mt-3">
+                        Dhurjhar Social Welfare Society (DSWS) is a non-profit organization dedicated to uplifting vulnerable communities through social welfare initiatives, disaster management support, elderly care services, domestic violence awareness programs, and women's health education.
+                    </p>
+                    <p class="text-muted mb-4">
+                        Our mission is to build an inclusive society where every individual can live with dignity, safety, and opportunity.
+                    </p>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="glass-card p-3 h-100">
+                                <h3 class="fs-6 fw-bold text-success"><i class="fas fa-eye me-2"></i> Our Vision</h3>
+                                <p class="text-muted small mb-0">An equitable society where basic healthcare, shelter, safety, and opportunities are accessible to all, with special protection for women, elders, and disaster victims.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="glass-card p-3 h-100">
+                                <h3 class="fs-6 fw-bold text-success"><i class="fas fa-bullseye me-2"></i> Our Mission</h3>
+                                <p class="text-muted small mb-0">Uplifting standard of living of under-privileged classes, responding to emergencies, sheltering senior citizens, and conducting health & advocacy camps.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horizontal Scroll Storytelling Section -->
+    <section class="horizontal-sec" id="storytelling-sec" aria-label="Our Journey and Impact Story">
+        <div class="horizontal-container" id="storytelling-container">
+            
+            <!-- Panel 1: The Problem -->
+            <div class="story-panel problem-panel">
+                <span class="panel-num">01</span>
+                <div class="panel-content">
+                    <div class="panel-visual-grid">
+                        <div class="panel-text">
+                            <span class="text-warning text-uppercase fw-bold letter-spacing-1 mb-2 d-inline-block">The Challenge</span>
+                            <h2 class="panel-title text-white">Unseen Obstacles In Vulnerable Communities</h2>
+                            <p class="panel-desc mb-4">
+                                Across rural and semi-urban Bihar, marginalized populations face systemic barriers. Abandoned senior citizens live without basic shelter or emotional support, seasonal flooding routinely wipes out household savings, and domestic abuse remains under-reported due to social stigma.
+                            </p>
+                            <div class="glass-card p-4 border-light-subtle bg-white-5" style="border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; background: rgba(255,255,255,0.02);">
+                                <h4 class="fs-6 text-warning mb-2"><i class="fas fa-exclamation-triangle me-2"></i> The Reality on the Ground</h4>
+                                <p class="small text-white-50 mb-0">Millions struggle without access to structured emergency response, social care networks, or basic female healthcare seminars.</p>
+                            </div>
+                        </div>
+                        <div class="panel-cards-stack">
+                            <div class="panel-card">
+                                <div class="panel-card-icon text-warning"><i class="fas fa-cloud-showers-heavy"></i></div>
+                                <div>
+                                    <h3 class="fs-5 text-white fw-bold mb-1">Disastrous Floods</h3>
+                                    <p class="small text-white-50 mb-0">Northern districts submerge annually, displacing millions and ruining crops.</p>
+                                </div>
+                            </div>
+                            <div class="panel-card">
+                                <div class="panel-card-icon text-warning"><i class="fas fa-user-slash"></i></div>
+                                <div>
+                                    <h3 class="fs-5 text-white fw-bold mb-1">Elderly Neglect</h3>
+                                    <p class="small text-white-50 mb-0">A large number of seniors survive without families, medical attention, or shelter.</p>
+                                </div>
+                            </div>
+                            <div class="panel-card">
+                                <div class="panel-card-icon text-warning"><i class="fas fa-shield-halved"></i></div>
+                                <div>
+                                    <h3 class="fs-5 text-white fw-bold mb-1">Unvoiced Abuse</h3>
+                                    <p class="small text-white-50 mb-0">Domestic violence survivors suffer silently without legal or psychological support.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 2: Our Action -->
+            <div class="story-panel action-panel">
+                <span class="panel-num">02</span>
+                <div class="panel-content">
+                    <div class="panel-visual-grid">
+                        <div class="panel-text">
+                            <span class="text-success text-uppercase fw-bold letter-spacing-1 mb-2 d-inline-block">Our Response</span>
+                            <h2 class="panel-title">Structured Action & Intervention</h2>
+                            <p class="panel-desc mb-4">
+                                Dhurjhar Social Welfare Society (DSWS) deploys targeted relief, rehabilitation, and awareness campaigns directly inside affected regions. We set up mobile relief stations, run counseling and shelter units, and educate communities to break the cycle of poverty and abuse.
+                            </p>
+                            <div class="glass-card p-4 border-success-subtle" style="background: rgba(10, 122, 74, 0.03);">
+                                <h4 class="fs-6 text-success fw-bold mb-2"><i class="fas fa-bolt-lightning me-2"></i> Active Mobilization</h4>
+                                <p class="small text-muted mb-0">Our volunteers and field teams are stationed across Patna and adjacent districts, acting as direct support coordinates for families in distress.</p>
+                            </div>
+                        </div>
+                        <div class="panel-cards-stack">
+                            <div class="panel-card">
+                                <div class="panel-card-icon text-success"><i class="fas fa-kit-medical"></i></div>
+                                <div>
+                                    <h3 class="fs-5 fw-bold mb-1">Rapid Disaster Relief</h3>
+                                    <p class="small text-muted mb-0">Deploying emergency food packages, clean drinking water, and medicine during natural disasters.</p>
+                                </div>
+                            </div>
+                            <div class="panel-card">
+                                <div class="panel-card-icon text-success"><i class="fas fa-house-chimney-window"></i></div>
+                                <div>
+                                    <h3 class="fs-5 fw-bold mb-1">Support Homes</h3>
+                                    <p class="small text-muted mb-0">Providing housing, warm meals, healthcare, and dignity to neglected senior citizens.</p>
+                                </div>
+                            </div>
+                            <div class="panel-card">
+                                <div class="panel-card-icon text-success"><i class="fas fa-scale-balanced"></i></div>
+                                <div>
+                                    <h3 class="fs-5 fw-bold mb-1">Advocacy & Legal Aid</h3>
+                                    <p class="small text-muted mb-0">Conducting domestic violence counseling workshops and guiding survivors to legal aid.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 3: The Impact -->
+            <div class="story-panel impact-panel">
+                <span class="panel-num">03</span>
+                <div class="panel-content">
+                    <div class="panel-visual-grid">
+                        <div class="panel-text">
+                            <span class="text-white text-uppercase fw-bold letter-spacing-1 mb-2 d-inline-block">The Results</span>
+                            <h2 class="panel-title text-white">Measurable Impact Across Lives</h2>
+                            <p class="panel-desc mb-4">
+                                Over the years, our interventions have brought measurable safety and hope. We have rehabilitated families, restored dignity to hundreds of seniors, distributed life-saving relief kits, and educated thousands of women about health and sanitary practices.
+                            </p>
+                            <div class="glass-card p-4 border-light-subtle" style="background: rgba(255, 255, 255, 0.1);">
+                                <h4 class="fs-6 text-white fw-bold mb-2"><i class="fas fa-circle-check me-2"></i> Verified Transparency</h4>
+                                <p class="small text-white-50 mb-0">Every relief shipment, medical camp, and shelter support operation is documented and verified with absolute transparency.</p>
+                            </div>
+                        </div>
+                        <div class="panel-cards-stack">
+                            <div class="panel-card">
+                                <div class="panel-card-icon text-white"><i class="fas fa-circle-nodes"></i></div>
+                                <div>
+                                    <h3 class="fs-5 text-white fw-bold mb-1">50,000+ Uplifted</h3>
+                                    <p class="small text-white-50 mb-0">Individuals supported during floods, health camps, and community drives.</p>
+                                </div>
+                            </div>
+                            <div class="panel-card">
+                                <div class="panel-card-icon text-white"><i class="fas fa-hand-holding-heart"></i></div>
+                                <div>
+                                    <h3 class="fs-5 text-white fw-bold mb-1">1,000+ Sheltered</h3>
+                                    <p class="small text-white-50 mb-0">Seniors who received physical shelter, nutritious food, and daily care.</p>
+                                </div>
+                            </div>
+                            <div class="panel-card">
+                                <div class="panel-card-icon text-white"><i class="fas fa-venus"></i></div>
+                                <div>
+                                    <h3 class="fs-5 text-white fw-bold mb-1">500+ Health Seminars</h3>
+                                    <p class="small text-white-50 mb-0">Women educated on menstrual hygiene, health rights, and wellness.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 4: The Transformation -->
+            <div class="story-panel transform-panel">
+                <span class="panel-num">04</span>
+                <div class="panel-content">
+                    <div class="panel-visual-grid">
+                        <div class="panel-text">
+                            <span class="text-warning text-uppercase fw-bold letter-spacing-1 mb-2 d-inline-block">The Future</span>
+                            <h2 class="panel-title text-white">Sustaining A Stronger Tomorrow</h2>
+                            <p class="panel-desc mb-4">
+                                Our ultimate goal is community self-reliance. We are expanding our coverage to launch permanent care centers, vocational support networks for abuse survivors, and modern training programs for disaster mitigation.
+                            </p>
+                            <div class="hero-actions d-flex flex-wrap gap-3 mb-4">
+                                <a href="#donate" class="btn btn-premium btn-premium-primary">
+                                    <i class="fas fa-hand-holding-heart"></i> Support Our Cause
+                                </a>
+                                <a href="#volunteer" class="btn btn-premium btn-premium-secondary text-white">
+                                    Join As Volunteer <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="panel-cards-stack">
+                            <div class="panel-card">
+                                <div class="panel-card-icon text-warning"><i class="fas fa-graduation-cap"></i></div>
+                                <div>
+                                    <h3 class="fs-5 text-white fw-bold mb-1">Vocational Training</h3>
+                                    <p class="small text-white-50 mb-0">Empowering women with skills to lead independent financial lives.</p>
+                                </div>
+                            </div>
+                            <div class="panel-card">
+                                <div class="panel-card-icon text-warning"><i class="fas fa-users-viewfinder"></i></div>
+                                <div>
+                                    <h3 class="fs-5 text-white fw-bold mb-1">Active Community Leaders</h3>
+                                    <p class="small text-white-50 mb-0">Training youth to serve as first-responders in crisis zones.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Impact Statistics Section -->
+    <section class="stats-sec" aria-label="NGO Impact Statistics">
+        <div class="container">
+            <div class="row g-4 text-center justify-content-center">
+                <div class="col-md-4 col-lg-2">
+                    <div class="glass-card stat-card">
+                        <i class="fas fa-heart stat-icon" aria-hidden="true"></i>
+                        <div class="stat-num" data-target="50000" data-suffix="+">0+</div>
+                        <div class="stat-label">Lives Impacted</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <div class="glass-card stat-card">
+                        <i class="fas fa-venus-double stat-icon" aria-hidden="true"></i>
+                        <div class="stat-num" data-target="500" data-suffix="+">0+</div>
+                        <div class="stat-label">Women Programs</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <div class="glass-card stat-card">
+                        <i class="fas fa-hand-holding-heart stat-icon" aria-hidden="true"></i>
+                        <div class="stat-num" data-target="1000" data-suffix="+">0+</div>
+                        <div class="stat-label">Seniors Supported</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <div class="glass-card stat-card">
+                        <i class="fas fa-user-friends stat-icon" aria-hidden="true"></i>
+                        <div class="stat-num" data-target="200" data-suffix="+">0+</div>
+                        <div class="stat-label">Active Volunteers</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <div class="glass-card stat-card">
+                        <i class="fas fa-bullhorn stat-icon" aria-hidden="true"></i>
+                        <div class="stat-num" data-target="50" data-suffix="+">0+</div>
+                        <div class="stat-label">Community Camps</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-tag">What We Do</span>
+                <h2 class="section-title text-center">Core Areas of Work</h2>
+                <p class="section-desc mx-auto text-center">We address complex developmental challenges through highly customized, targeted welfare campaigns across Bihar.</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Social Welfare -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card program-card">
+                        <div class="program-icon" aria-hidden="true">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3>Social Welfare</h3>
+                        <p>Providing social assistance, awareness campaigns, education support, and community development initiatives to empower marginalized families.</p>
+                        <a href="#volunteer" class="program-link">Get Involved <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Disaster Management -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card program-card">
+                        <div class="program-icon" aria-hidden="true">
+                            <i class="fas fa-house-damage"></i>
+                        </div>
+                        <h3>Disaster Management</h3>
+                        <p>Providing rapid emergency response, disaster preparedness training, relief material distribution, and rehabilitation support during floods and earthquakes.</p>
+                        <a href="#donate" class="program-link">Fund Relief Efforts <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Old Age Home Support -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card program-card">
+                        <div class="program-icon" aria-hidden="true">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>Old Age Home Support</h3>
+                        <p>Supporting elderly individuals through healthcare checkups, nutritional security, companionship, psychological counseling, and specialized welfare cells.</p>
+                        <a href="#donate" class="program-link">Sponsor a Senior <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Domestic Violence Awareness -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card program-card">
+                        <div class="program-icon" aria-hidden="true">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Domestic Violence Awareness</h3>
+                        <p>Promoting awareness, legal guidance information, counseling support referrals, safe community environments, and psychological relief for domestic violence victims.</p>
+                        <a href="#contact" class="program-link">Get Legal Counsel <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Women Health Awareness -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card program-card">
+                        <div class="program-icon" aria-hidden="true">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <h3>Women Health Awareness</h3>
+                        <p>Organizing free health camps, menstrual hygiene workshops, distribution of sanitary pads, nutritional guidance, and prenatal/maternal wellness education.</p>
+                        <a href="#volunteer" class="program-link">Support Health Camps <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose DSWS Section -->
+    <section id="why-choose-us" style="background-color: rgba(27, 155, 97, 0.02);">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <span class="section-tag">Why Trust DSWS</span>
+                    <h2 class="section-title">An Impact Driven NGO Committed to Bihar</h2>
+                    <p class="section-desc mt-3">
+                        Over a decade of committed, local presence in Patna. We combine grassroot networks, community leaders, and institutional accountability to deliver maximum impact.
+                    </p>
+                    <div class="mt-4">
+                        <a href="#donate" class="btn btn-premium btn-premium-primary">
+                            Support Our Action
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="glass-card reason-card h-100">
+                                <h3 class="fs-5 fw-bold text-success"><i class="fas fa-ribbon me-2"></i> Trusted Community Organization</h3>
+                                <p class="text-muted small mb-0">Active since 2011 with deep bonds, local language fluency, and trusted community respect.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="glass-card reason-card h-100">
+                                <h3 class="fs-5 fw-bold text-success"><i class="fas fa-users-cog me-2"></i> Transparent Operations</h3>
+                                <p class="text-muted small mb-0">Committed to regular audits, sharing distribution rosters, and displaying video and image reports of campaigns.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="glass-card reason-card h-100">
+                                <h3 class="fs-5 fw-bold text-success"><i class="fas fa-bolt me-2"></i> Rapid Disaster Response</h3>
+                                <p class="text-muted small mb-0">Equipped with local networks in flood-prone districts of Bihar for emergency food packets and safety kit deployment.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="glass-card reason-card h-100">
+                                <h3 class="fs-5 fw-bold text-success"><i class="fas fa-medal me-2"></i> Long-Term Social Impact</h3>
+                                <p class="text-muted small mb-0">Not just temporary aid; we focus on self-reliance, education, and health awareness that benefits generations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-tag">Gallery</span>
+                <h2 class="section-title text-center">Glimpses of Hope & Impact</h2>
+                <p class="section-desc mx-auto text-center">Actual scenes from health camps, flood relief campaigns, women seminars, and volunteer distributions.</p>
+            </div>
+            
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">All Photos</button>
+                <button class="filter-btn" data-filter="community">Community Events</button>
+                <button class="filter-btn" data-filter="health">Health Camps</button>
+                <button class="filter-btn" data-filter="women">Women Empowerment</button>
+                <button class="filter-btn" data-filter="elderly">Elderly Support</button>
+                <button class="filter-btn" data-filter="relief">Relief Distribution</button>
+                <button class="filter-btn" data-filter="volunteers">Volunteers</button>
+            </div>
+            
+            <div class="gallery-grid">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item" data-category="community volunteers" role="button" tabindex="0" aria-label="View community volunteering image">
+                    <a href="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=1200&auto=format&fit=crop" class="gallery-lightbox">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=600&auto=format&fit=crop" alt="Community Plantation Event" class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Community Plantation Drive</h5>
+                                <p>Patna-20 Urban Welfare</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item" data-category="health women" role="button" tabindex="0" aria-label="View health camp image">
+                    <a href="women_health_camp.png" class="gallery-lightbox">
+                        <img src="women_health_camp.png" alt="Women Health Awareness Seminar" class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Women Health Awareness</h5>
+                                <p>Menstrual Hygiene Camp, Kankarbagh</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item" data-category="women community" role="button" tabindex="0" aria-label="View women empowerment image">
+                    <a href="hygiene_kit_distribution.png" class="gallery-lightbox">
+                        <img src="hygiene_kit_distribution.png" alt="Skill Center for Women" class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Women Empowerment Session</h5>
+                                <p>Vocational Skills & Hygiene Program</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item" data-category="elderly health" role="button" tabindex="0" aria-label="View elderly support image">
+                    <a href="geriatric_checkup.png" class="gallery-lightbox">
+                        <img src="geriatric_checkup.png" alt="Senior Citizen Medical Checkup" class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Elderly Healthcare Support</h5>
+                                <p>Geriatric Camp, PC Colony</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Gallery Item 7 -->
+                <div class="gallery-item" data-category="elderly community" role="button" tabindex="0" aria-label="View senior citizen support image">
+                    <a href="elderly_care.png" class="gallery-lightbox">
+                        <img src="elderly_care.png" alt="Senior Citizen Care and Support" class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Senior Citizen Care & Support</h5>
+                                <p>Nutritional Aid and Warm Meals, Patna</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item" data-category="relief community" role="button" tabindex="0" aria-label="View relief distribution image">
+                    <a href="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=1200&auto=format&fit=crop" class="gallery-lightbox">
+                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=600&auto=format&fit=crop" alt="Food Kit Relief" class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Relief Material Distribution</h5>
+                                <p>Emergency Flood Relief Campaign</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Volunteer Section -->
+    <section id="volunteer" class="volunteer-sec">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="section-tag">Join Our Action</span>
+                    <h2 class="section-title">Become a Volunteer & Change Lives</h2>
+                    <p class="section-desc mt-3">
+                        Your skills, time, and empathy are powerful tools. DSWS provides structured pathways to serve your local communities through various volunteering roles.
+                    </p>
+                    
+                    <div class="volunteer-perks">
+                        <div class="volunteer-perk-item">
+                            <div class="volunteer-perk-icon" aria-hidden="true"><i class="fas fa-users"></i></div>
+                            <div>
+                                <h3 class="fs-6 fw-bold mb-1">Community Leadership Program</h3>
+                                <p class="text-muted small mb-0">Lead local ward teams and represent DSWS during relief material planning.</p>
+                            </div>
+                        </div>
+                        <div class="volunteer-perk-item">
+                            <div class="volunteer-perk-icon" aria-hidden="true"><i class="fas fa-stethoscope"></i></div>
+                            <div>
+                                <h3 class="fs-6 fw-bold mb-1">Skill-Based Volunteering</h3>
+                                <p class="text-muted small mb-0">Support health camps if you are a doctor, nurse, student, or write/design updates for us.</p>
+                            </div>
+                        </div>
+                        <div class="volunteer-perk-item">
+                            <div class="volunteer-perk-icon" aria-hidden="true"><i class="fas fa-graduation-cap"></i></div>
+                            <div>
+                                <h3 class="fs-6 fw-bold mb-1">Internship Opportunities</h3>
+                                <p class="text-muted small mb-0">For college students seeking formal certificates in social development and field work.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="glass-card p-5">
+                        <h3 class="fw-bold fs-4 mb-4 text-center">Volunteer Registration</h3>
+                        <form id="volunteer-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="vol-name" class="form-label small fw-bold">Full Name</label>
+                                    <input type="text" id="vol-name" class="form-control" placeholder="Laxmi Prasad" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="vol-phone" class="form-label small fw-bold">Phone Number</label>
+                                    <input type="tel" id="vol-phone" class="form-control" placeholder="9334843479" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="vol-email" class="form-label small fw-bold">Email Address</label>
+                                    <input type="email" id="vol-email" class="form-control" placeholder="example@dsws.org" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="vol-role" class="form-label small fw-bold">Volunteering Type</label>
+                                    <select id="vol-role" class="form-select" required>
+                                        <option value="" disabled selected>Select Area of Interest</option>
+                                        <option value="disaster">Disaster Response & Relief</option>
+                                        <option value="health">Women Health Aware Camp</option>
+                                        <option value="elderly">Elderly Home Companionship</option>
+                                        <option value="social">Social Welfare & Administration</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="vol-skills" class="form-label small fw-bold">Briefly Mention Your Skills / Profession</label>
+                                    <textarea id="vol-skills" class="form-control" rows="3" placeholder="E.g., Medical Student, Digital designer, Management background..."></textarea>
+                                </div>
+                                <div class="col-12 text-center mt-4">
+                                    <button type="submit" class="btn btn-premium btn-premium-primary w-100 justify-content-center">
+                                        Join Our Mission <i class="fas fa-heart text-danger"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Volunteer Journey Timeline -->
+            <div class="row mt-5 pt-5 border-top border-light-subtle">
+                <div class="col-12 text-center mb-5">
+                    <span class="text-success text-uppercase fw-bold letter-spacing-1 small d-inline-block">The Journey</span>
+                    <h3 class="fw-bold fs-3">Your Lifecycle as a DSWS Changemaker</h3>
+                    <p class="text-muted small">See how a single contact grows into community-wide impact step-by-step.</p>
+                </div>
+                <div class="col-12">
+                    <div class="timeline-wrapper">
+                        <!-- Step 1 -->
+                        <div class="timeline-step">
+                            <div class="timeline-step-num">01</div>
+                            <div class="timeline-step-card glass-card">
+                                <h4 class="fs-5 fw-bold text-success mb-2">Connect & Register</h4>
+                                <p class="small text-muted mb-0">Fill out our volunteer form online. Select your operational interests (disaster relief, healthcare checkups, or legal seminars) and submit.</p>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="timeline-step">
+                            <div class="timeline-step-num">02</div>
+                            <div class="timeline-step-card glass-card">
+                                <h4 class="fs-5 fw-bold text-success mb-2">Align & Train</h4>
+                                <p class="small text-muted mb-0">Attend our brief orientation at PC Colony or online. Align with our field manuals and disaster safety protocols.</p>
+                            </div>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="timeline-step">
+                            <div class="timeline-step-num">03</div>
+                            <div class="timeline-step-card glass-card">
+                                <h4 class="fs-5 fw-bold text-success mb-2">Field Operations</h4>
+                                <p class="small text-muted mb-0">Join our active campaigns. Distribute aid, assist medical checkup camps, or counsel seniors. Gain certified experience.</p>
+                            </div>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="timeline-step">
+                            <div class="timeline-step-num">04</div>
+                            <div class="timeline-step-card glass-card">
+                                <h4 class="fs-5 fw-bold text-success mb-2">Leadership</h4>
+                                <p class="small text-muted mb-0">Become a district lead or project coordinator. Direct local volunteers and represent DSWS in institutional campaigns.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section id="donate">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <span class="section-tag">Donation Interface</span>
+                    <h2 class="section-title">Support Our Cause and Empower Communities</h2>
+                    <p class="section-desc mt-3">
+                        Your direct financial contributions feed older individuals, buy sanitary pads for young women, register abuse cases, and package relief sacks.
+                    </p>
+                    
+                    <div class="glass-card p-4 mb-4" style="border-left: 5px solid var(--golden-yellow);">
+                        <h4 class="fs-6 fw-bold mb-2"><i class="fas fa-shield-alt text-success me-2"></i> 100% Transparency Shield</h4>
+                        <p class="text-muted small mb-0">
+                            We dispatch donation impact emails showcasing the exact purchases, photo links, and location updates of the camps your funding backed.
+                        </p>
+                    </div>
+
+                    <!-- Circular Donation Tracker -->
+                    <div class="glass-card donation-tracker-card d-flex align-items-center gap-4 p-4">
+                        <div class="circular-progress-wrapper">
+                            <svg class="circular-progress-svg" viewBox="0 0 100 100">
+                                <circle class="progress-bg" cx="50" cy="50" r="40"></circle>
+                                <circle class="progress-bar-circle" id="donation-progress-bar" cx="50" cy="50" r="40" data-pct="72"></circle>
+                            </svg>
+                            <div class="progress-value">
+                                <span class="progress-pct-num">0</span>%
+                            </div>
+                        </div>
+                        <div class="progress-details flex-grow-1">
+                            <h4 class="fs-6 fw-bold mb-1 text-success"><i class="fas fa-bullseye me-2"></i> June Goal Status</h4>
+                            <div class="d-flex justify-content-between small text-muted mb-1">
+                                <span>Target:</span>
+                                <span class="fw-bold text-color">₹5,00,000</span>
+                            </div>
+                            <div class="d-flex justify-content-between small text-muted mb-1">
+                                <span>Received:</span>
+                                <span class="fw-bold text-success">₹3,60,000</span>
+                            </div>
+                            <div class="d-flex justify-content-between small text-muted">
+                                <span>Supporters:</span>
+                                <span class="fw-bold text-color">314 Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7">
+                    <div class="glass-card donation-box">
+                        <h3 class="fw-bold fs-4 mb-4 text-center">Make an Instant Impact</h3>
+                        
+                        <!-- Presets -->
+                        <label class="form-label small fw-bold mb-3 d-block">Select Contribution Amount (INR)</label>
+                        <div class="donation-grid">
+                            <button type="button" class="donation-amount-btn" data-amount="500">₹500</button>
+                            <button type="button" class="donation-amount-btn active" data-amount="1000">₹1,000</button>
+                            <button type="button" class="donation-amount-btn" data-amount="5000">₹5,000</button>
+                            <button type="button" class="donation-amount-btn" data-amount="10000">₹10,000</button>
+                        </div>
+                        
+                        <!-- Custom Input -->
+                        <div class="mb-4">
+                            <label for="custom-amount" class="form-label small fw-bold">Or Enter Custom Amount (INR)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-dark fw-bold">₹</span>
+                                <input type="number" id="custom-amount" class="form-control" value="1000" min="10" placeholder="Enter amount">
+                            </div>
+                        </div>
+                        
+                        <!-- Live impact message -->
+                        <div class="donation-impact-panel">
+                            <p class="donation-impact-text">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Your donation of ₹<strong id="donation-value">1,000</strong> will go towards <span id="donation-impact-desc">meals for a Senior Citizen for a week at our support homes.</span></span>
+                            </p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="button" id="donate-submit-btn" class="btn btn-premium btn-premium-primary w-100 justify-content-center">
+                                Proceed to Donation <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Payment Modal (Simulation) -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card border-0" style="background: var(--body-bg);">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold text-success" id="paymentModalLabel">DSWS Contribution Checkout</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-3">
+                    <div class="text-center mb-4">
+                        <span class="text-muted d-block small">Amount to Donate</span>
+                        <h2 class="fw-bold text-success" id="modal-donation-amount">₹1,000</h2>
+                    </div>
+                    
+                    <ul class="nav nav-tabs nav-justified mb-3" id="paymentTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="qr-tab" data-bs-toggle="tab" data-bs-target="#qr-pane" type="button" role="tab" aria-controls="qr-pane" aria-selected="true"><i class="fas fa-qrcode"></i> QR Pay</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="upi-tab" data-bs-toggle="tab" data-bs-target="#upi-pane" type="button" role="tab" aria-controls="upi-pane" aria-selected="false"><i class="fas fa-mobile-alt"></i> UPI / Card</button>
+                        </li>
+                    </ul>
+                    
+                    <div class="tab-content" id="paymentTabsContent">
+                        <!-- QR Code Tab -->
+                        <div class="tab-pane fade show active" id="qr-pane" role="tabpanel" aria-labelledby="qr-tab">
+                            <div class="payment-qr-wrapper text-center my-3">
+                                <!-- Place a custom designed mock QR code pointing to DSWS donation -->
+                                <div class="payment-qr-img mx-auto d-flex align-items-center justify-content-center bg-white border rounded">
+                                    <i class="fas fa-qrcode fa-8x text-dark"></i>
+                                </div>
+                                <span class="badge bg-success mb-2">Scan & Pay via any UPI App</span>
+                                <small class="text-muted d-block">UPI ID: dsws@sbi (Dhurjhar Social Welfare Society)</small>
+                            </div>
+                        </div>
+                        
+                        <!-- UPI / Card Tab -->
+                        <div class="tab-pane fade" id="upi-pane" role="tabpanel" aria-labelledby="upi-tab">
+                            <div class="p-2">
+                                <div class="mb-3">
+                                    <label for="upi-id-input" class="form-label small fw-bold">Enter UPI ID</label>
+                                    <input type="text" class="form-control" id="upi-id-input" placeholder="laxmi@okaxis">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold">Or Select Bank</label>
+                                    <div class="row g-2">
+                                        <div class="col-4"><button type="button" class="btn btn-outline-secondary btn-sm w-100 payment-method-btn">GPay</button></div>
+                                        <div class="col-4"><button type="button" class="btn btn-outline-secondary btn-sm w-100 payment-method-btn">PhonePe</button></div>
+                                        <div class="col-4"><button type="button" class="btn btn-outline-secondary btn-sm w-100 payment-method-btn">Paytm</button></div>
+                                    </div>
+                                </div>
+                                <div class="border-top pt-3 text-center">
+                                    <small class="text-muted"><i class="fas fa-lock me-1 text-success"></i> Securely processed via UPI Gateway</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 pt-0">
+                    <button type="button" class="btn btn-premium btn-premium-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="confirm-payment-btn" class="btn btn-premium btn-premium-primary">I Have Paid <i class="fas fa-check"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-sec" style="background-color: rgba(244, 180, 0, 0.01);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-tag">Voices of impact</span>
+                <h2 class="section-title text-center">What People Say About DSWS</h2>
+                <p class="section-desc mx-auto text-center">Feedback and reviews from our volunteers, community leaders, and program beneficiaries.</p>
+            </div>
+            
+            <div class="testimonial-swiper-container">
+                <div class="testimonial-track" id="testimonial-track">
+                    <!-- Testimonial 1 -->
+                    <div class="glass-card testimonial-card" style="background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=600&auto=format&fit=crop');">
+                        <div class="testimonial-card-overlay"></div>
+                        <div class="testimonial-card-content">
+                            <p class="testimonial-text">
+                                "DSWS was the first team to reach Kankarbagh's flooded corners with sanitation packets and dry food during the monsoon. Their volunteers worked tirelessly."
+                            </p>
+                            <div class="testimonial-user">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" alt="Ramesh Kumar avatar" class="testimonial-avatar" loading="lazy">
+                                <div>
+                                    <h4 class="testimonial-name">Ramesh Kumar</h4>
+                                    <span class="testimonial-role">Community Leader, Patna-20</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="glass-card testimonial-card" style="background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=600&auto=format&fit=crop');">
+                        <div class="testimonial-card-overlay"></div>
+                        <div class="testimonial-card-content">
+                            <p class="testimonial-text">
+                                "Working as a healthcare intern during their Women Health Camps has been eye-opening. The trust DSWS commands among rural women in Bihar is inspiring."
+                            </p>
+                            <div class="testimonial-user">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=crop" alt="Priya Singh avatar" class="testimonial-avatar" loading="lazy">
+                                <div>
+                                    <h4 class="testimonial-name">Priya Singh</h4>
+                                    <span class="testimonial-role">Medical Volunteer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="glass-card testimonial-card" style="background-image: url('https://images.unsplash.com/photo-1581056771107-24ca5f033842?q=80&w=600&auto=format&fit=crop');">
+                        <div class="testimonial-card-overlay"></div>
+                        <div class="testimonial-card-content">
+                            <p class="testimonial-text">
+                                "DSWS supported our old age care cell with beds, nutritious grain sacks, and monthly doctor visits. They treat us with deep respect and love."
+                            </p>
+                            <div class="testimonial-user">
+                                <img src="https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?q=80&w=100&auto=format&fit=crop" alt="Savitri Devi avatar" class="testimonial-avatar" loading="lazy">
+                                <div>
+                                    <h4 class="testimonial-name">Savitri Devi</h4>
+                                    <span class="testimonial-role">Beneficiary, Old Age Support</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="glass-card testimonial-card" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=600&auto=format&fit=crop');">
+                        <div class="testimonial-card-overlay"></div>
+                        <div class="testimonial-card-content">
+                            <p class="testimonial-text">
+                                "Transparency and execution are what stand out about DSWS. I donated for relief kits and got photos of the distribution on the ground within days."
+                            </p>
+                            <div class="testimonial-user">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" alt="Rajiv Sharma avatar" class="testimonial-avatar" loading="lazy">
+                                <div>
+                                    <h4 class="testimonial-name">Rajiv Sharma</h4>
+                                    <span class="testimonial-role">DSWS Donor, Pune</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-dots" id="testimonial-dots">
+                    <!-- Javascript will generate dots -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog & News Section -->
+    <section id="blog">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-tag">Updates & News</span>
+                <h2 class="section-title text-center">Latest from the Field</h2>
+                <p class="section-desc mx-auto text-center">Read about our recent campaigns, program expansions, and stories of community change.</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Blog 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card blog-card">
+                        <div class="blog-img-box">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=500&auto=format&fit=crop" alt="Medical health camp" class="blog-img">
+                            <span class="blog-badge">Women Health</span>
+                        </div>
+                        <div class="blog-info">
+                            <span class="blog-date"><i class="far fa-calendar-alt me-1"></i> May 28, 2026</span>
+                            <h3 class="blog-title">DSWS Concludes 12th Menstrual Hygiene Camp in Patna</h3>
+                            <p class="blog-desc">Our medical volunteer teams distributed over 1,500 biodegradable sanitary napkins and conducted medical advice checkups in Kankarbagh wards.</p>
+                            <a href="#volunteer" class="program-link text-decoration-none">Read Full Article <i class="fas fa-chevron-right small"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Blog 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card blog-card">
+                        <div class="blog-img-box">
+                            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=500&auto=format&fit=crop" alt="Relief dry kits" class="blog-img">
+                            <span class="blog-badge">Disaster Relief</span>
+                        </div>
+                        <div class="blog-info">
+                            <span class="blog-date"><i class="far fa-calendar-alt me-1"></i> May 15, 2026</span>
+                            <h3 class="blog-title">Pre-Monsoon Flood Preparedness Training in Patna-20</h3>
+                            <p class="blog-desc">DSWS disaster response units hosted evacuation drills and distributed emergency survival bags containing solar lanterns and hydration tablets.</p>
+                            <a href="#volunteer" class="program-link text-decoration-none">Read Full Article <i class="fas fa-chevron-right small"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Blog 3 -->
+                <div class="col-lg-4 col-md-6 d-md-none d-lg-block">
+                    <div class="glass-card blog-card">
+                        <div class="blog-img-box">
+                            <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?q=80&w=500&auto=format&fit=crop" alt="Senior shelter assistance" class="blog-img">
+                            <span class="blog-badge">Elderly Care</span>
+                        </div>
+                        <div class="blog-info">
+                            <span class="blog-date"><i class="far fa-calendar-alt me-1"></i> April 24, 2026</span>
+                            <h3 class="blog-title">Expanding Our Old Age Support Program Wards</h3>
+                            <p class="blog-desc">Through generous corporate grants, we've registered 50 additional senior citizens to receive comprehensive medical checks and warm meals.</p>
+                            <a href="#volunteer" class="program-link text-decoration-none">Read Full Article <i class="fas fa-chevron-right small"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-tag">Get in touch</span>
+                <h2 class="section-title text-center">Contact Dhurjhar Social Welfare Society</h2>
+                <p class="section-desc mx-auto text-center">Have questions about donation receipts? Want to partner for health camps? Reach out directly.</p>
+            </div>
+            
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <div class="glass-card contact-info-card h-100">
+                        <h3 class="fw-bold fs-4 mb-4">Contact Information</h3>
+                        
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <h4 class="fs-6 fw-bold mb-1">Office Address</h4>
+                                <p class="text-muted small mb-0">2nd Floor, A/1, P C Colony, Near Chandan Automobile, Kankarbagh, Patna-800020, Bihar</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon" aria-hidden="true"><i class="fas fa-phone-alt"></i></div>
+                            <div>
+                                <h4 class="fs-6 fw-bold mb-1">Mobile Hotline</h4>
+                                <p class="text-muted small mb-0"><a href="tel:9334843479">9334843479</a> (Active 9 AM - 6 PM)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon" aria-hidden="true"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <h4 class="fs-6 fw-bold mb-1">Email Coordinates</h4>
+                                <p class="text-muted small mb-0"><a href="mailto:info@dsws.org">info@dsws.org</a>, <a href="mailto:contact@dsws.org">contact@dsws.org</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon" aria-hidden="true"><i class="fas fa-id-card"></i></div>
+                            <div>
+                                <h4 class="fs-6 fw-bold mb-1">Registration Status</h4>
+                                <p class="text-muted small mb-0">Registered under Societies Registration Act (Govt. of Bihar). Since 2011.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7">
+                    <div class="glass-card p-4 h-100">
+                        <h3 class="fw-bold fs-4 mb-4">Send Us a Message</h3>
+                        <form id="contact-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="contact-name" class="form-label small fw-bold">Name</label>
+                                    <input type="text" id="contact-name" class="form-control" placeholder="Raman Kumar" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contact-email" class="form-label small fw-bold">Email Address</label>
+                                    <input type="email" id="contact-email" class="form-control" placeholder="raman@example.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contact-phone" class="form-label small fw-bold">Phone Number</label>
+                                    <input type="tel" id="contact-phone" class="form-control" placeholder="9876543210" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contact-msg" class="form-label small fw-bold">Message</label>
+                                    <textarea id="contact-msg" class="form-control" rows="4" placeholder="How can we help you?" required></textarea>
+                                </div>
+                                <div class="col-12 text-end mt-4">
+                                    <button type="submit" class="btn btn-premium btn-premium-primary">
+                                        Send Message <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map Integration -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div id="map" role="application" aria-label="Interactive Map Location of DSWS Office in Patna"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer aria-label="Page Footer">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-logo">
+                        <img src="logo.jpg" alt="DSWS Logo" class="bg-white p-1 rounded-circle">
+                        <span class="fs-4 fw-bold">DSWS</span>
+                    </div>
+                    <p class="text-muted small">
+                        Dhurjhar Social Welfare Society (DSWS) is committed to social welfare, disaster management, elderly care, domestic violence support, and women's health awareness in Bihar.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="https://facebook.com" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://linkedin.com" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#volunteer">Become Volunteer</a></li>
+                        <li><a href="#donate">Donate Now</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h3 class="footer-title">Our Programs</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="#programs">Social Welfare</a></li>
+                        <li><a href="#programs">Disaster Response</a></li>
+                        <li><a href="#programs">Old Age Home Aid</a></li>
+                        <li><a href="#programs">Domestic Violence Help</a></li>
+                        <li><a href="#programs">Women Health Camps</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h3 class="footer-title">Newsletter</h3>
+                    <p class="text-muted small">Subscribe to get monthly field updates, event reports, and donation impact statistics.</p>
+                    <form class="mt-3" onsubmit="event.preventDefault(); alert('Thank you for subscribing to our newsletter!'); this.reset();">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="your@email.com" aria-label="Email Address" required>
+                            <button class="btn btn-premium btn-premium-primary border-0" type="submit" aria-label="Subscribe"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-top border-secondary pt-4 text-center">
+                <p class="text-muted small mb-0">&copy; 2026 Dhurjhar Social Welfare Society (DSWS). All Rights Reserved.</p>
+                <small class="text-muted-50" style="font-size: 0.75rem;">Registered NGO under Bihar Registration Act | 2nd Floor, A/1, P C Colony, Kankarbagh, Patna-20</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP, THREE.JS, LENIS, CONFETTI, LEAFLET via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
